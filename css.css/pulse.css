@@ -87,6 +87,7 @@ header {
 /* MAIN */
 main{
     margin: 30px;
+    font-family: var(--font-light);
 }
 
 
@@ -95,12 +96,11 @@ main{
 .pulse-hero {
     position: relative;
     box-sizing: border-box;
-    min-height: 680px;
+    min-height: 600px;
     max-width: 1200px;
     margin: auto;
     padding: 40px 6%;
     color: var(--tekstfarve);
-    font-family: Arial, sans-serif;
 }
 
 /* Tekst */
@@ -149,7 +149,7 @@ main{
 .hero-image {
     position: absolute;
     right: 5%;
-    bottom: 18%;
+    bottom: 6%;
     width: 62%;
     max-width: 320px;
 }
@@ -200,6 +200,197 @@ main{
         max-height: 76vh;
     }
 }
+
+/* -------------------------------------------- */
+
+.pulse-features {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
+.pulse-card {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 90%;
+    max-height: 80px;
+    padding: 24px 0;
+    background: var(--navy);
+    border: 2px solid var(--blue-gray-dark);
+    border-radius: 30px;
+    color: var(--off-white);
+}
+
+.pulse-card > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    min-height: 70px;
+    padding: 0 12px;
+    text-align: center;
+}
+
+.pulse-card > div + div {
+    border-left: 1px solid var(--blue-gray-dark);
+}
+
+.pulse-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* DESKTOP */
+@media (min-width: 700px) {
+    .pulse-card {
+        width: 90%;
+        min-height: 120px;
+        padding: 40px 0;
+    }
+
+    .pulse-card > div {
+        min-height: 90px;
+        padding: 0 24px;
+    }
+
+    .pulse-card p {
+        font-size: 16px;
+    }
+}
+
+/* -------------------------------------------- */
+
+/* MOBIL */
+.features {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 24px;
+    color: #f5f6fc;
+    font-family: Arial, sans-serif;
+}
+
+.features-tagline {
+    margin: 0 0 16px;
+    color: #c5aceb;
+}
+
+.features > h2 {
+    margin: 0 0 32px;
+    font-size: 32px;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+/* Kort */
+.feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.feature-card {
+    flex: 1 1 40%;
+    min-width: 0;
+}
+
+.feature-card button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #102545;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.feature-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.13;
+    object-fit: cover;
+}
+
+.feature-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    font-size: 18px;
+}
+
+.feature-label > span:last-child {
+    color: #c5aceb;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.feature-card button:focus-visible {
+    outline: 3px solid #c5aceb;
+    outline-offset: 4px;
+}
+
+/* Popup */
+#feature-popup {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 560px;
+    max-height: 90vh;
+    padding: 24px;
+    overflow: auto;
+    border: 1px solid #33466b;
+    border-radius: 24px;
+    background: #102545;
+    color: #f5f6fc;
+    font-family: Arial, sans-serif;
+}
+
+#feature-popup::backdrop {
+    background: rgb(0 0 0 / 75%);
+}
+
+.popup-close {
+    display: block;
+    margin: 0 0 12px auto;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.popup-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.5;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.popup-text {
+    line-height: 1.6;
+}
+
+/* DESKTOP */
+@media (min-width: 700px) {
+    .features > h2 {
+        font-size: 40px;
+    }
+
+    .feature-label {
+        padding: 16px;
+        font-size: 24px;
+    }
+}
+
+/* -------------------------------------------- */
+
+
 
 
 

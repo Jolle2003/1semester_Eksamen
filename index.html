@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="./css.css/pulse.css">
 </head>
 
+<script src="scripts/pulse.js" defer></script>
+
 <body>
     <header>
         <!-- Logo til header der skal være i venstre side -->
@@ -70,66 +72,98 @@
     </div>
 </section>
 
-        <!-- DE FIRE BILLEDER fra chat ligger her, hvor teksten er en "knap" der kan hover og gøre cusor til pointer-->
-        <section class="billeder">
+<section class="pulse-features">
+    <div class="pulse-card">
+        <div>
+            <p>10 dages batteri</p>
+        </div>
 
-            <!-- her laver vi billedegruppe og højre/venstre inddeling, fordi vi både skal centere alle billederne og de skal være skiftevis højre og venstre -->
-            <!-- Her ligger det første billeder der viser "10 dages batteri" -->
-            <div class="billedegruppe hoejre-billede">
-                <!-- Her er selve billedet sat ind -->
-                <img src="images/foer/batteri.png" alt="mand med armbånd med 10 dages batteri">
+        <div>
+            <p>Indsigt i søvn</p>
+        </div>
 
-                <div class="billede-tekst">
-                    <!-- Her er "overskrift"-->
-                    <h1>10 DAGES BATTERI</h1>
-                    <!-- Her er "uddybende tekst"-->
-                    <h4>Følg din sundhed og aktivitet i op til 10 dage på én opladning. Den lange batteritid giver dig sammenhængende målinger af blandt andet søvn, puls, stress og bevægelse – uden at armbåndet hele tiden skal oplades. Dine resultater kan altid ses i PULSE-appen.</h4>
-                </div>
-                
-            </div>
+        <div>
+            <p>Automatisk registrering</p>
+        </div>
+    </div>
+</section>
 
-            <!-- Her ligger det andet billede af "søvn" -->
-            <div class="billedegruppe venstre-billede">
-                <!-- Her ligget selve billedet -->
-                <img src="images/foer/soevn.png" alt="mand der sover med armbånd">
+<section class="features">
+    <p class="features-tagline">Med dig hele dagen</p>
+    <h2>Det vigtigste.<br>Nemt at finde.</h2>
 
-                <div class="billede-tekst">
-                    <h1>SØVN</h1>
-                    <!-- Her er "uddybende tekst"-->
-                    <h4>Få et detaljeret overblik over din søvn og restitution hver nat. PULSE-armbåndet registrerer blandt andet dine søvnfaser, din puls, dit stressniveau og din vejrtrækning, så du bedre kan forstå din søvnkvalitet. Alle dine søvndata samles i PULSE-appen og hjælper dig med at skabe bedre søvnvaner.</h4>
-                </div>
+    <div class="feature-list">
 
-            </div>
+        <div class="feature-card">
+            <button type="button"
+                data-text="PULSE Core har op til 10 dages batteritid, så du kan følge din hverdag med færre opladninger. Se batteriniveauet i appen, så du ved, hvornår det er tid til at lade op.">
+
+                <img src="images/efter/batteri.png" alt="">
+
+                <span class="feature-label">
+                    <span>Batteritid</span>
+                    <span aria-hidden="true">+</span>
+                </span>
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <button type="button"
+                data-text="Saml dine træningsaktiviteter ét sted. Se dine registrerede træningspas, følg din aktivitet, og få et overblik over din udvikling fra uge til uge.">
+
+                <img src="images/efter/løbe.png" alt="">
+
+                <span class="feature-label">
+                    <span>Træning</span>
+                    <span aria-hidden="true">+</span>
+                </span>
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <button type="button"
+                data-text="Få et samlet overblik over dine daglige målinger og vaner. Følg udviklingen over tid, og lær dine mønstre i hverdagen bedre at kende.">
+
+                <img src="images/efter/Hverdag.png" alt="">
+
+                <span class="feature-label">
+                    <span>Sundhed</span>
+                    <span aria-hidden="true">+</span>
+                </span>
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <button type="button"
+                data-text="Se din registrerede søvnlængde, og følg dine søvnvaner gennem ugen. Appen samler oplysningerne i et overskueligt overblik, så du kan sammenligne dine nætter.">
+
+                <img src="images/efter/søvn.png" alt="">
+
+                <span class="feature-label">
+                    <span>Søvn</span>
+                    <span aria-hidden="true">+</span>
+                </span>
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Popup til alle fire kort -->
+<dialog id="feature-popup" aria-labelledby="popup-title">
+    <button type="button" class="popup-close" aria-label="Luk popup">
+        ×
+    </button>
+
+    <img class="popup-image" alt="">
+    <h2 id="popup-title"></h2>
+    <p class="popup-text"></p>
+</dialog>
 
 
-            <!-- Her ligger det tredje billede af "træning" -->
-            <div class="billedegruppe hoejre-billede">
-                <!-- Her ligget selve billedet -->
-                <img src="images/foer/traening.png" alt="mand der løber med armbånd på">
 
-                <div class="billede-tekst">
-                    <h1>TRÆNING</h1>
-                    <!-- Her er "uddybende tekst"-->
-                    <h4>Få et samlet overblik over din træning og udvikling. PULSE-armbåndet registrerer dine aktiviteter og hjælper dig med at følge blandt andet intensitet, kondition, kalorieforbrænding og restitution. I PULSE-appen kan du se dine resultater, følge dine fremskridt og arbejde målrettet mod dine træningsmål.</h4>
-                </div>
-                
-            </div>
 
-             <!-- Her ligger det fjerde billede af "sundhed" -->
-            <div class="billedegruppe venstre-billede">
-                <!-- Her ligget selve billedet -->
-                <img src="images/foer/sundhed.png" alt="mand der mediterer">
 
-                <div class="billede-tekst">
-                    <!-- Her er "overskrift"-->
-                    <h1>SUNDHED</h1>
-                    <!-- Her er "uddybende tekst"-->
-                    <h4>Få et komplet overblik over din sundhed og energi døgnet rundt. PULSE-armbåndet måler blandt andet puls, iltmætning, stress og aktivitetsniveau, så du nemt kan følge kroppens udvikling. Alle dine målinger samles og synkroniseres automatisk i PULSE-appen.</h4>
-                </div>
-                
-            </div>
-
-        </section>
 
         <!-- ANMELDELSER FRA TRUSTPILOT -->
         <section class="anmeldelser">
