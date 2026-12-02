@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Den sikrer, at media queries måler mobilskærmen korrekt. 
+     Under 700px  → hero.png 
+     700px og op  → hero-desktop.png -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PULSE Athletics</title>
+    <link rel="stylesheet" href="./css.css/pulse.css">
+</head>
+
+<body>
+    <header>
+        <!-- Logo til header der skal være i venstre side -->
+        <article class="pulse-logo-oeverst">
+            <!-- Har bare sat et random logo ind her (skal ændres) -->
+            <img src="images/foer/logo-transparent.png" alt="pulse logo">
+        </article>
+
+        <!-- Søg, profil, kurv, menu -->
+        <section class="ikoner-oeverst">
+
+            <!-- Søge ikon -->
+            <img src="images/foer/soeg.png" alt="søge ikon" class="soegeikon">
+
+            <!-- profil ikon -->
+            <img src="images/foer/profil.png" alt="profil ikon">
+
+            <!-- indkøbskurv ikon -->
+            <img src="images/foer/kurv.png" alt="kurv ikon">
+
+            <!-- burgermenu ikon -->
+            <img src="images/foer/menu.png" alt="hamburger ikon">
+
+        </section>
+    </header>
+
+    <main>
+
+        <!-- HER ER BILLEDERNE AF ARMBÅNDET -->
+        <section class="hero-billede">
+
+            <!-- billede skal vises på mobil -->
+            <img class="hero-mobil" src="images/foer/hero.png" alt="hero-billede der passer til telefon">
+
+            <!-- billede skal vises på computer -->
+            <img class="hero-computer" src="images/foer/hero-computer.png" alt="hero-billede der passer til computer">
+
+            <!-- køb nu knappen -->
+            <button type="button" class="koeb-nu-knap">Køb nu</button>
+        
+        </section>
+
+        <!-- DE FIRE BILLEDER fra chat ligger her, hvor teksten er en "knap" der kan hover og gøre cusor til pointer-->
+        <section class="billeder">
+
+            <!-- her laver vi billedegruppe og højre/venstre inddeling, fordi vi både skal centere alle billederne og de skal være skiftevis højre og venstre -->
+            <!-- Her ligger det første billeder der viser "10 dages batteri" -->
+            <div class="billedegruppe hoejre-billede">
+                <!-- Her er selve billedet sat ind -->
+                <img src="images/foer/batteri.png" alt="mand med armbånd med 10 dages batteri">
+
+                <div class="billede-tekst">
+                    <!-- Her er "overskrift"-->
+                    <h1>10 DAGES BATTERI</h1>
+                    <!-- Her er "uddybende tekst"-->
+                    <h4>Følg din sundhed og aktivitet i op til 10 dage på én opladning. Den lange batteritid giver dig sammenhængende målinger af blandt andet søvn, puls, stress og bevægelse – uden at armbåndet hele tiden skal oplades. Dine resultater kan altid ses i PULSE-appen.</h4>
+                </div>
+                
+            </div>
+
+            <!-- Her ligger det andet billede af "søvn" -->
+            <div class="billedegruppe venstre-billede">
+                <!-- Her ligget selve billedet -->
+                <img src="images/foer/soevn.png" alt="mand der sover med armbånd">
+
+                <div class="billede-tekst">
+                    <h1>SØVN</h1>
+                    <!-- Her er "uddybende tekst"-->
+                    <h4>Få et detaljeret overblik over din søvn og restitution hver nat. PULSE-armbåndet registrerer blandt andet dine søvnfaser, din puls, dit stressniveau og din vejrtrækning, så du bedre kan forstå din søvnkvalitet. Alle dine søvndata samles i PULSE-appen og hjælper dig med at skabe bedre søvnvaner.</h4>
+                </div>
+
+            </div>
+
+
+            <!-- Her ligger det tredje billede af "træning" -->
+            <div class="billedegruppe hoejre-billede">
+                <!-- Her ligget selve billedet -->
+                <img src="images/foer/traening.png" alt="mand der løber med armbånd på">
+
+                <div class="billede-tekst">
+                    <h1>TRÆNING</h1>
+                    <!-- Her er "uddybende tekst"-->
+                    <h4>Få et samlet overblik over din træning og udvikling. PULSE-armbåndet registrerer dine aktiviteter og hjælper dig med at følge blandt andet intensitet, kondition, kalorieforbrænding og restitution. I PULSE-appen kan du se dine resultater, følge dine fremskridt og arbejde målrettet mod dine træningsmål.</h4>
+                </div>
+                
+            </div>
+
+             <!-- Her ligger det fjerde billede af "sundhed" -->
+            <div class="billedegruppe venstre-billede">
+                <!-- Her ligget selve billedet -->
+                <img src="images/foer/sundhed.png" alt="mand der mediterer">
+
+                <div class="billede-tekst">
+                    <!-- Her er "overskrift"-->
+                    <h1>SUNDHED</h1>
+                    <!-- Her er "uddybende tekst"-->
+                    <h4>Få et komplet overblik over din sundhed og energi døgnet rundt. PULSE-armbåndet måler blandt andet puls, iltmætning, stress og aktivitetsniveau, så du nemt kan følge kroppens udvikling. Alle dine målinger samles og synkroniseres automatisk i PULSE-appen.</h4>
+                </div>
+                
+            </div>
+
+        </section>
+
+        <!-- ANMELDELSER FRA TRUSTPILOT -->
+        <section class="anmeldelser">
+            <!-- overskrift til de tre anmeldelser -->
+             <h1>TESTET I HVERDAGEN</h1>
+
+            <!-- her er de tre anmeldelser -->
+             <img class="bedre-soevn" src="images/foer/udtalelser/bedre-restitution.png" alt="udtalelse om bedre søvn">
+             <img class="godt-overblik" src="images/foer/udtalelser/godt-overblik.png" alt="udtalelse om godt overblik">
+             <img class="hverdag" src="images/foer/udtalelser/naturlig-del-af-hverdagen.png" alt="udtalelse om naturlig del af hverdagen">
+        </section>
+
+        <!-- APPEN -->
+        <section class="app">
+            <!-- tekst over appen -->
+            <h1>FØLG MED I <strong>APPEN</strong></h1>
+            <!-- billede af appen -->
+            <img src="images/foer/app-mockup.png" alt="billede af appen">
+            <!-- tekst under appen -->
+             <h1>TAG <strong>NÆSTE</strong> SKRIDT</h1>
+        </section>
+        
+
+        <!-- PRODUKTGALLERIET LIGE OVER PRODUKTBESKRIVELSEN OG FOOTEREN -->
+        <section class="produktgalleri">
+            
+            <!-- Det første billede -->
+            <!-- id bruges som destination for pilenes links -->
+            <div class="slide" id="slide1">
+
+                <!-- Selve produktbilledet -->
+                <img src="images/foer/graa-forfra.png" alt="gråt ur forfra">
+
+                <!-- Link til det forrige billede -->
+                <!-- Fra slide1 går venstre pil til det sidste slide -->
+                <a class="venstre-pil" href="#slide5">←</a>
+
+                <!-- link til næste billede -->
+                <a class="hoejre-pil" href="#slide2">→</a>
+
+            </div>
+
+            <!-- Det andet billede -->
+            <div class="slide" id="slide2">
+
+                <!-- produktbillede -->
+                <img src="images/foer/graa-siden.png" alt="gråt ur fra siden">
+
+                <!-- link til forrige billede -->
+                 <a class="venstre-pil" href="#slide1">←</a>
+
+                 <!-- link til næste billede -->
+                 <a class="hoejre-pil" href="#slide3">→</a>
+
+            </div>
+
+             <!-- Det tredje billede -->
+            <div class="slide" id="slide3">
+
+                <!-- produktbillede -->
+                <img src="images/foer/graa-bagside.png" alt="gråt urs bagside">
+
+                <!-- link til forrige billede -->
+                 <a class="venstre-pil" href="#slide2">←</a>
+
+                 <!-- link til næste billede -->
+                 <a class="hoejre-pil" href="#slide4">→</a>
+
+            </div>
+
+              <!-- Det fjerde billede -->
+            <div class="slide" id="slide4">
+
+                <!-- produktbillede -->
+                <img src="images/foer/graa-bagfra.png" alt="gråt ur bagfra">
+
+                <!-- link til forrige billede -->
+                 <a class="venstre-pil" href="#slide3">←</a>
+
+                 <!-- link til næste billede -->
+                 <a class="hoejre-pil" href="#slide5">→</a>
+
+            </div>
+
+                 <!-- Det femte billede -->
+            <div class="slide" id="slide5">
+
+                <!-- produktbillede -->
+                <img src="images/foer/graa-sensor.png" alt="gråt urs sensor">
+
+                <!-- link til forrige billede -->
+                 <a class="venstre-pil" href="#slide4">←</a>
+
+                 <!-- link til næste billede -->
+                 <a class="hoejre-pil" href="#slide1">→</a>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUKTBESKRIVELSE med navn, varenummer, pris, trustpilot, størrelser, farver, læg i kurv knap og leveringstid -->
+         <section class="produktbeskrivelse">
+
+            <!-- laver en produktgruppe til hver gruppering, fordi vi så kan bestemme afstanden for hver gruppe -->
+            
+            <!-- navn - gruppe -->
+            <div class="produktgruppe">
+                <!-- Produktnavn -->
+                <h1>Pulse - CORE</h1>
+                <!-- varenummer -->
+                <h6>Varenummer: 00010034567</h6>
+            </div>
+        
+            <!-- pris - gruppe -->
+             <div class="produktgruppe">
+                <!-- pris -->
+                <h2>1.299,00 kr</h2>
+                <!-- trustpilot -->
+                <img src="images/foer/trustpilot.png" alt="trustpilot stjerner">
+             </div>
+            
+            <!-- størrelse - gruppe -->
+             <div class="produktgruppe"> 
+                <!-- størrelser -->
+                <h4>Størrelser</h4>
+                <!-- boksen hvor der står one size -->
+                <div class="boks-one-size">One size</div>
+             </div>
+
+            <!-- farve - gruppe -->
+             <div class="produktgruppe">
+                <!-- farver -->
+                <h4>Farver</h4>
+
+                <!-- her laver vi html for de tre farvet cirkler, der skal blot være en overordnet class og en class der difinere hver cirkel -->
+                <div class="farve-cirkler">
+                    <div class="cirkel-sort"></div>
+                    <div class="cirkel-blaa"></div>
+                    <div class="cirkel-groen"></div>
+                </div>
+             </div>
+
+            <!-- købe knap - gruppe -->
+             <div class="produktgruppe">
+                <!-- læg i kurv knap -->
+                <button type="button" class="kurv-knap">Læg i kurv</button>
+                <!-- leveringstid -->
+                <h6>Leveringstid er 1-2 uger.</h6>
+             </div>
+
+         </section>
+
+    </main>
+
+    <footer>
+
+        <!-- her er de tre knapper i en gruppe -->
+        <div class="footer-knapper">
+            <!-- Kundeservice -->
+            <button type="button" class="kundeservice-knap">Kundeservice</button>
+
+            <!-- Om os -->
+            <button type="button" class="om-os-knap">Om os</button>
+
+            <!-- Retur / reklamation -->
+            <button type="button" class="retur-reklamation-knap">Retur/reklamation</button>
+
+        </div>
+
+        <!-- her er knapperne til Sociale medier -->
+        <div class="sociale-medier">
+            <button type="button" class="instagram">
+                <img src="images/foer/instagram-transparent.png" alt="instagram knap">
+            </button>
+        
+            <button type="button" class="facebook">
+                <img src="images/foer/facebook-transparent.png" alt="facebook knap">
+            </button>
+
+            <button type="button" class="linkedin">
+                <img src="images/foer/linkedin-transparent.png" alt="linkedin knap">
+            </button>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

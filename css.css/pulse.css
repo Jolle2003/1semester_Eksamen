@@ -1,0 +1,716 @@
+@font-face {
+    font-family: "Hanken Grotesk Light";
+    src: url(../fonts/HankenGrotesk-Light.ttf);
+}
+
+@font-face {
+    font-family: "Hanken Grotesk Thin";
+    src: url(../fonts/HankenGrotesk-Thin.ttf);
+}
+
+:root {
+    --font-light: "Hanken Grotesk Light", sans-serif;
+    --font-thin: "Hanken Grotesk Thin", sans-serif;
+    --kaempe-overskrift: 40px;
+    --stor-overskrift: 35px;
+    --lille-overskrift: 18px;
+    --rubrikker: 12px;
+    --navy-dark: #09172f;
+    --navy: #102545;
+    --lavender: #c5aceb;
+    --lavender-light: #d9c0ff;
+    --off-white: #f5f6fc;
+    --blue-gray-light: #bdc9dd;
+    --blue-gray-dark: #33466b;
+    --tekstfarve: var(--off-white);
+
+}
+
+body {
+    background: radial-gradient(
+        ellipse 40% 10% at 70% 8%,
+        var(--lavender) -90%,
+        var(--navy-dark) 100%
+    );
+    margin: 0;
+}
+
+/*HEADER (lave hover)*/ 
+header {
+    background-color: var(--navy);
+    padding: 10px 30px;
+
+
+    /* placerer headerens dirkete "børn" — logo og ikonsektion — ved siden af hinanden */
+    display: flex;
+    /* lægger den ledige plads mellem dem, så logoet står til venstre og ikonerne til højre. */
+    justify-content: space-between;
+    /*  centrerer dem lodret, så de flugter på midten, selvom logoet er højere end ikonerne. */
+    align-items: center;
+
+    /* får headeren til at følge med, når man scroller */
+    position: sticky;
+    /* får den til at blive siddende i toppen */
+    top: 0;
+    /* gør så den ligger foran sidens indhold */
+    z-index: 10;
+
+}
+
+/* Gør at logo er i en bestemt størrelse */
+.pulse-logo-oeverst img{
+    width: 128px;
+    height: auto;
+}
+
+/* Gør at ikonerne er i en bestemt størrelse */
+.ikoner-oeverst img {
+    width: 32px;
+    height: 32px;
+
+    /* Gør animationen blød */
+    transition: transform 0.2s;
+}
+
+/* Det ikon, musen er over, bliver større */
+.ikoner-oeverst img:hover {
+    transform: scale(1.1);
+}
+
+/* laver en boks omkring ikonerne */
+.ikoner-oeverst {
+   background-color: white; 
+   /* Laver 3 pixels luft mellem ikonerne og kanten af baggrund */
+   padding: 3px;
+   /* Afrunder hjørnerne med 32 pixels */
+   border-radius: 32px;
+}
+
+/* Gør at søgeikonet er lidt væk fra de andre ikoner */
+.soegeikon {
+    margin-right: 64px;
+}
+
+/* HEADER - MOBIL */
+@media screen and (max-width: 699px) {
+    
+    header {
+        /* mindre skærm så ændre luft øverst og nederst samt siderne */
+        padding: 8px 12px;
+    }
+
+    .pulse-logo-oeverst img {
+        /* logo mindre */
+        width: 84px;
+        height: auto;
+    }
+
+    .ikoner-oeverst img {
+        /* ikoner mindre */
+        width: 28px;
+        height: 28px;
+    }
+
+    .soegeikon {
+        /* mindre mellemrum */
+        margin-right: 32px;
+    }
+}
+
+/* MAIN */
+
+/* HERO SEKTIONEN */
+
+/* FÆLLES STYLING AF BILLEDERNE */
+
+.hero-billede {
+    /* så vi kan placerer knappen ovenpå billedet */
+    position: relative;
+}
+
+.hero-billede img {
+    /* breden er 100% */
+    width: 100%;
+    /* højden skal bare passe til den der aoutomatisk er så den ikke strækkes */
+    height: auto;
+    /* fjerner mellemrum under billedet */
+    display: block;
+}
+
+/* MOBILVERSION */
+/* Mobil version vises som standard */
+.hero-billede .hero-mobil {
+    display: block;
+}
+
+/* skjuler computerversion når mobilversion bliver brugt */
+.hero-billede .hero-computer {
+    display: none;
+}
+
+.koeb-nu-knap {
+    /* placerer knappen ovenpå billedet */
+    position: absolute;
+    /* centrerer knappen præcist omkring placeringen. */
+    transform: translate(-50%, -50%);
+
+    width: 100px;
+    height: 40px;
+    margin-top: 10px;
+
+    background-color: var(--CTA-knap-farve);
+    border: 2px solid white;
+    border-radius: 30px;
+
+    font-family: var(--font-thin);
+    font-size: var(--lille-overskrift);
+    color: white;
+
+    left: 50%;
+    top: 88%;
+}
+
+.koeb-nu-knap:hover {
+    cursor: pointer;
+    scale: 1.05;
+}
+
+/* COMPUTERVERSION */
+/* Glæder fra 700px og op efter */
+@media only screen and (min-width: 700px) {
+    
+    /* skjul mobilversion */
+    .hero-billede .hero-mobil {
+        display: none;
+    }
+
+    /* vis computerversion */
+    .hero-billede .hero-computer {
+        display: block;
+    }
+
+    .koeb-nu-knap {
+        left: 22.4%;
+        top: 56.5%;
+
+        /* hjælp fra chat til hvad målene er for at knappen sidder rigtigt */
+        width: clamp(160px, 16.67vw, 320px);
+        height: clamp(48px, 4.27vw, 82px);
+        font-size: clamp(16px, 1.875vw, 36px);
+    }
+}
+
+/* BILLEDER AF MÆNDENE */
+
+/*
+   .billeder er den store beholder omkring alle fire billedgrupper.
+   Den bestemmer, hvordan grupperne placeres i forhold til hinanden.
+*/
+.billeder {
+    /* Aktiverer flexbox, så vi kan styre retningen på elementerne. */
+    display: flex;
+
+    /* Placerer de fire billedgrupper under hinanden i stedet for på samme række. */
+    flex-direction: column;
+    gap: 30px;
+}
+
+/*
+   Denne class sidder på hver enkelt gruppe, fx Batteri eller Søvn.
+   Gruppen indeholder både billedet, overskriften og den uddybende tekst.
+*/
+.billedegruppe {
+    /* Placerer gruppens indhold ved siden af hinanden på en vandret række. */
+    display: flex;
+
+    /* Får billedet og tekstfeltet til at fylde den samme højde. */
+    align-items: stretch;
+}
+
+/* Bruges på de grupper, hvor billedet skal stå i venstre side. */
+.venstre-billede {
+    /* Normal rækkefølge: det første HTML-element står længst til venstre. */
+    flex-direction: row;
+}
+
+/* Bruges på de grupper, hvor billedet skal stå i højre side. */
+.hoejre-billede {
+    /* Vender rækkefølgen, så det første HTML-element flyttes mod højre. */
+    flex-direction: row-reverse;
+}
+
+/* Rammer alle billeder, som ligger inde i elementet med class="billeder". */
+.billeder img {
+    /* Billedet får 60 % af billedgruppens bredde. */
+    width: 60%;
+
+    /* Giver alle fire billeder det samme forhold mellem bredde og højde. */
+    aspect-ratio: 3 / 2;
+
+    /* Beskærer billedet, så det udfylder formatet uden at blive strakt. */
+    object-fit: cover;
+
+    /* Fjerner browserens lille standardmellemrum under billeder. */
+    display: block;
+}
+
+.billede-tekst {
+    /* Tekstfeltet bruger de resterende 40 % ved siden af billedet. */
+    width: 40%;
+
+    /* Sørger for, at padding er inkluderet i tekstfeltets bredde. */
+    box-sizing: border-box;
+
+    /* Skaber luft omkring både overskriften og den uddybende tekst. */
+    padding: 60px;
+}
+
+/* Fjerner browserens standardmargener, så afstanden bliver ens i alle grupper. */
+.billeder h1,
+.billeder h4 {
+    margin: 0;
+}
+
+/* Styling, der kun gælder billedgruppernes overskrifter. */
+.billeder h1 {
+    /* Henter tekstfarven fra variablen --tekstfarve øverst i CSS-filen. */
+    color: var(--tekstfarve);
+
+    /* Henter overskriftens størrelse fra variablen --stor-overskrift. */
+    font-size: var(--stor-overskrift);
+
+    /* Bruger den tynde Hanken Grotesk-skrifttype, som er defineret øverst. */
+    font-family: var(--font-light);
+
+    /* Gør selve skrifttypens streg meget tynd. */
+    font-weight: 100;
+
+    /* Laver en ensartet afstand ned til den uddybende tekst. */
+    margin-bottom: 20px;
+}
+
+/* Styling, der kun gælder den uddybende tekst under overskrifterne. */
+.billeder h4 {
+    /* Bruger den samme fælles tekstfarve som overskriften. */
+    color: var(--tekstfarve);
+
+    /* Bruger den mindre skriftstørrelse fra variablen --rubrikker. */
+    font-size: var(--lille-overskrift);
+
+    /* Bruger den samme tynde Hanken Grotesk-skrifttype. */
+    font-family: var(--font-thin);
+
+    /* Gør også denne tekst meget tynd. */
+    font-weight: 100;
+}
+
+/* BILLEDERNE AF MÆND - MOBIL */
+
+@media screen and (max-width: 699px) {
+    .venstre-billede,
+    .hoejre-billede {
+        flex-direction: column;
+    }
+
+    .billeder img {
+        width: 100%;
+    }
+
+    .billede-tekst {
+        width: 100%;
+    }
+}
+
+/* ANMELDELSER FRA TRUSTPILOT */
+.anmeldelser {
+    display: flex;
+    flex-direction: column;
+    margin-top: 60px;
+    padding: 30px 150px;
+
+    border-top: 2px solid white;
+    border-bottom: 2px solid white;
+}
+
+.anmeldelser h1 {
+    font-family: var(--font-light);
+    font-weight: 300;
+    font-size: var(--kaempe-overskrift);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anmeldelser img {
+    width: 450px;
+    height: auto;
+
+    display: block;
+}
+
+.bedre-soevn,
+.hverdag {
+    align-self: flex-end;
+}
+
+.godt-overblik {
+    align-self: flex-start;
+}
+
+/* ANMELDELSER - MOBIL */
+@media screen and (max-width: 699px) {
+    .anmeldelser {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .anmeldelser h1 {
+        font-size: var(--lille-overskrift);
+    }
+
+    .anmeldelser img {
+        height: auto;
+        width: 100%;
+        max-width: 300px;
+
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* APPEN */
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.app h1 {
+    font-family: var(--font-thin);
+    font-size: var(--kaempe-overskrift);
+    font-weight: 300;
+    color: white;
+}
+
+.app img {
+    display: block;
+    max-width: 100%;
+    width: 1200px;
+    height: auto;
+}
+
+.app strong {
+    font-weight: 900;
+} 
+
+/* APPEN - MOBIL */
+@media screen and (max-width: 699px) {
+    .app img {
+        width: 450px;
+    }
+
+    .app h1 {
+        font-size: var(--lille-overskrift);
+    }
+}
+
+/* PRODUKTGALLERI */
+
+/* Hele området, hvor billederne bliver vist */
+.produktgalleri {
+    /* Lægger alle slides på én vandret række. */
+    display: flex;
+
+    /* Giver det synlige galleri en bredde på 800 pixels på store skærme. */
+    width: 800px;
+
+    /* Forhindrer galleriet i at blive bredere end skærmen på mindre enheder. */
+    max-width: 100%;
+
+    /* 0 giver ingen lodret margin, og auto centrerer galleriet vandret. */
+    margin: 0 auto;
+    margin-top: 100px;
+
+    /* Skjuler de slides, som befinder sig uden for det synlige galleri. */
+    overflow: hidden;
+
+    /* Får browseren til at rulle blødt hen til det valgte slide-link. */
+    scroll-behavior: smooth;
+}
+
+/* styling af billederne og pilene */
+.slide {
+    /* gør at man kan placere pilene oven på billederne */
+    position: relative;
+    /* gør at billederne fylder hele produktgalleriet ud */
+    min-width: 100%;
+}
+
+/* styler billederne inden i slide */
+.slide img {
+    /* gør de går helt ned til bunden */
+    display: block;
+    width: 100%;
+    height: 600px;
+    /* gør billeder ikke strækker og produktet stadig er med */
+    object-fit: contain;
+}
+
+.venstre-pil,
+.hoejre-pil {
+    /* gør de bliver placeret oven på billederne */
+    position: absolute;
+    /* billerne er i midten af billederne */
+    top: 50%;
+    /* farve på pilene */
+    color: white;
+    /* fjerne linkstreg */
+    text-decoration: none;
+    /* størrelsen */
+    font-size: 30px;
+}
+
+.venstre-pil {
+    /* placere pilen x antal px fra venstre */
+    left: 60px;
+}
+
+.hoejre-pil {
+    right: 60px;
+}
+
+/* PRODUKTBESKRIVELSEN */
+
+/* Samlet fra to blokke, så produktbeskrivelsens placering og afstande står ét sted. */
+.produktbeskrivelse {
+    /* Luft til venstre kant */
+    margin-left: 30px;
+    /* Grupperne står under hinanden med 30px mellemrum */
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ALT TEKST I PRODUKTBESKRIVELSEN ER SAMLET HER UNDER */
+.produktbeskrivelse h1 {
+    color: var(--tekstfarve);
+    font-size: var(--kaempe-overskrift);
+    font-family: var(--font-thin);
+    font-weight: 100;
+}
+
+.produktbeskrivelse h2 {
+    color: var(--tekstfarve);
+    font-size: var(--stor-overskrift);
+    font-family: var(--font-thin);
+    font-weight: 100;
+}
+
+.produktbeskrivelse h4 {
+    color: var(--tekstfarve);
+    font-size: var(--lille-overskrift);
+    font-family: var(--font-thin);
+    font-weight: 100;
+}
+
+.produktbeskrivelse h6 {
+    color: var(--tekstfarve);
+    font-size: var(--rubrikker);
+    font-family: var(--font-thin);
+    font-weight: 100;
+}
+
+.produktbeskrivelse img {
+    width: 160px;
+    height: auto;
+}
+
+/* her er boksen til størrelser */
+.boks-one-size {
+    width: 96px;
+    height: 32px;
+    /* kant rundt om knappen */
+    border: 2px solid white;
+    color: white;
+    font-size: var(--rubrikker);
+
+    /* gør man kan centere i de to næste */
+    display: flex;
+    /* centerer vandret */
+    justify-content: center;
+    /* centerer lodret */
+    align-items: center;
+}
+
+/* her er de tre cirkler med farve mulighederne i */
+
+    /* overordnet afstand mellem cirklerne */
+    .farve-cirkler {
+        /* flex placerer cirklerne fra starten af rækken */
+        display: flex;
+        /* centrerer dem lodret i forhold til hinanden */
+        align-items: center;
+        gap: 4px;
+
+        /* gør musen til en pointer når den er over cirklerne */
+        cursor: pointer;
+    }
+
+    /* skaber en hover effekt over alle cirklerne */
+    .cirkel-sort:hover,
+    .cirkel-blaa:hover,
+    .cirkel-groen:hover {
+        /* cirklerne er normalt 1 og når de så hover til 1.05 bliver de lidt større */
+        scale: 1.05;
+    }
+
+    /* Fælles størrelse og runding står kun én gang, fordi alle tre cirkler bruger det samme. */
+    .cirkel-sort,
+    .cirkel-blaa,
+    .cirkel-groen {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+
+        transition: scale 0.2s;
+    }
+
+    /* Kun kantfarve og baggrund er forskellige fra cirkel til cirkel. */
+    .cirkel-sort {
+        border: 2px solid white;
+        background-color: black;
+    }
+
+    .cirkel-blaa {
+        border: 2px solid white;
+        background-color: navy;
+    }
+
+    .cirkel-groen {
+        border: 2px solid white;
+        background-color:darkgreen;
+    }
+
+/* her er køb-knappen */
+.kurv-knap {
+    width: 160px;
+    height: 48px;
+    background-color: var(--blaa-knap-farve);
+    border: 2px solid white;
+    font-size: var(--rubrikker);
+    color: white;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.kurv-knap:hover {
+    scale: 1.02;
+}
+
+/* HER LAVER VI GRUPPERINGERNE TYDELIGE */
+    .produktgruppe {
+        /* gør man kan bestemme position */
+        display: flex;
+        /* gør de kommer til at stå over hinanden */
+        flex-direction: column;
+        /* afstand */
+        gap: 6px;
+    }
+
+/* Vi mangler at fjerne tekstens indbygget afstand */
+    .produktbeskrivelse h1,
+    .produktbeskrivelse h2,
+    .produktbeskrivelse h4,
+    .produktbeskrivelse h6 {
+        margin: 0;
+    }
+
+/* FOOTER */
+footer {
+    margin-top: 30px;
+    border-top: 2px solid white;
+
+    /* Luft på alle fire sider inde i footeren */
+    padding: 40px;
+
+    /* kanpper og logoer ved siden af hinanden */
+    display: flex;
+    /* knapper til venstre og logo til højre */
+    justify-content: space-between;
+    /* centrer de to grupper */
+    align-items: center;
+}
+
+.footer-knapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 20px;
+}
+
+.kundeservice-knap,
+.om-os-knap,
+.retur-reklamation-knap {
+    width: 200px;
+    height: 50px;
+
+    background-color: transparent;
+    border: 2px solid white;
+
+    font-family: var(--font-thin);
+    font-size: var(--lille-overskrift);
+    color: white;
+}
+
+.kundeservice-knap:hover,
+.om-os-knap:hover,
+.retur-reklamation-knap:hover {
+    scale: 1.02;
+    cursor: pointer;
+}
+
+/* LOGOER TIL SOCIALE MEDIER */
+.sociale-medier {
+    display: flex;
+    /* Centrerer logoerne lodret i rækken */
+    align-items: center;
+    gap: 20px; 
+}
+
+.sociale-medier img {
+    /* fjerner den ekstra plads under billeder */
+    display: block;
+    width: 96px;
+    height: 96px;
+}
+
+.instagram:hover,
+.facebook:hover,
+.linkedin:hover {
+    scale: 1.02;
+    cursor: pointer;
+}
+
+/* fordi der er en boks i baggrunden fordi det er en knap */
+.sociale-medier button {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* FOOTER - MOBIL */
+@media screen and (max-width: 699px) {
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 20px;
+    }
+}
