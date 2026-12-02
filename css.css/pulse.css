@@ -85,87 +85,123 @@ header {
 
 
 /* MAIN */
+main{
+    margin: 30px;
+}
+
 
 /* HERO SEKTIONEN */
-
-/* FÆLLES STYLING AF BILLEDERNE */
-
-.hero-billede {
-    /* så vi kan placerer knappen ovenpå billedet */
+/* MOBIL */
+.pulse-hero {
     position: relative;
+    box-sizing: border-box;
+    min-height: 680px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 6%;
+    color: var(--tekstfarve);
+    font-family: Arial, sans-serif;
 }
 
-.hero-billede img {
-    /* breden er 100% */
-    width: 100%;
-    /* højden skal bare passe til den der aoutomatisk er så den ikke strækkes */
-    height: auto;
-    /* fjerner mellemrum under billedet */
-    display: block;
+/* Tekst */
+.hero-content {
+    position: relative;
+    z-index: 1;
 }
 
-/* MOBILVERSION */
-/* Mobil version vises som standard */
-.hero-billede .hero-mobil {
-    display: block;
+.hero-content h1 {
+    margin: 0 0 12px;
+    color: var(--lavender);
+    font-size: 40px;
 }
 
-/* skjuler computerversion når mobilversion bliver brugt */
-.hero-billede .hero-computer {
-    display: none;
+.hero-content h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.35;
 }
 
-.koeb-nu-knap {
-    /* placerer knappen ovenpå billedet */
-    position: absolute;
-    /* centrerer knappen præcist omkring placeringen. */
-    transform: translate(-50%, -50%);
+.hero-description {
+    margin: 24px 0 44px;
+    font-size: 12px;
+    line-height: 1.5;
+}
 
-    width: 100px;
-    height: 40px;
-    margin-top: 10px;
+.hero-price {
+    margin: 0 0 44px;
+    font-size: 34px;
+    font-weight: bold;
+}
 
-    background-color: var(--CTA-knap-farve);
-    border: 2px solid white;
+/* Knap */
+.hero-button {
+    display: inline-block;
+    padding: 10px 40px;
     border-radius: 30px;
-
-    font-family: var(--font-thin);
-    font-size: var(--lille-overskrift);
-    color: white;
-
-    left: 50%;
-    top: 88%;
+    background: var(--lavender);
+    color: var(--navy-dark);
+    font-size: 20px;
+    text-align: center;
+    text-decoration: none;
 }
 
-.koeb-nu-knap:hover {
-    cursor: pointer;
-    scale: 1.05;
+/* Billede */
+.hero-image {
+    position: absolute;
+    right: 5%;
+    bottom: 18%;
+    width: 62%;
+    max-width: 320px;
 }
 
-/* COMPUTERVERSION */
-/* Glæder fra 700px og op efter */
-@media only screen and (min-width: 700px) {
-    
-    /* skjul mobilversion */
-    .hero-billede .hero-mobil {
-        display: none;
+.hero-phone {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* DESKTOP */
+@media (min-width: 700px) {
+    .pulse-hero {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        min-height: 80vh;
     }
 
-    /* vis computerversion */
-    .hero-billede .hero-computer {
-        display: block;
+    .hero-content {
+        flex: 1;
+        min-width: 0;
     }
 
-    .koeb-nu-knap {
-        left: 22.4%;
-        top: 56.5%;
+    .hero-content h1 {
+        font-size: 64px;
+    }
 
-        /* hjælp fra chat til hvad målene er for at knappen sidder rigtigt */
-        width: clamp(160px, 16.67vw, 320px);
-        height: clamp(48px, 4.27vw, 82px);
-        font-size: clamp(16px, 1.875vw, 36px);
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-price {
+        font-size: 44px;
+    }
+
+    .hero-image {
+        position: static;
+        width: 50%;
+        max-width: 500px;
+    }
+
+    .hero-image img {
+        max-height: 76vh;
     }
 }
+
+
 
 /* BILLEDER AF MÆNDENE */
 
