@@ -39,6 +39,7 @@ body {
 header {
     background-color: var(--navy);
     padding: 10px 30px;
+    height: 75px;
 
 
     /* placerer headerens dirkete "børn" — logo og ikonsektion — ved siden af hinanden */
@@ -59,8 +60,13 @@ header {
 
 /* Gør at logo er i en bestemt størrelse */
 .pulse-logo-oeverst img{
-    width: 128px;
+    width: 70px;
     height: auto;
+}
+
+.ikoner{
+    display: flex;
+    gap: 8px;
 }
 
 /* Gør at ikonerne er i en bestemt størrelse */
@@ -77,45 +83,6 @@ header {
     transform: scale(1.1);
 }
 
-/* laver en boks omkring ikonerne */
-.ikoner-oeverst {
-   background-color: white; 
-   /* Laver 3 pixels luft mellem ikonerne og kanten af baggrund */
-   padding: 3px;
-   /* Afrunder hjørnerne med 32 pixels */
-   border-radius: 32px;
-}
-
-/* Gør at søgeikonet er lidt væk fra de andre ikoner */
-.soegeikon {
-    margin-right: 64px;
-}
-
-/* HEADER - MOBIL */
-@media screen and (max-width: 699px) {
-    
-    header {
-        /* mindre skærm så ændre luft øverst og nederst samt siderne */
-        padding: 8px 12px;
-    }
-
-    .pulse-logo-oeverst img {
-        /* logo mindre */
-        width: 84px;
-        height: auto;
-    }
-
-    .ikoner-oeverst img {
-        /* ikoner mindre */
-        width: 28px;
-        height: 28px;
-    }
-
-    .soegeikon {
-        /* mindre mellemrum */
-        margin-right: 32px;
-    }
-}
 
 /* MAIN */
 
