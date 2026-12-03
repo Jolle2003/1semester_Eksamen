@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produktside</title>
+    <link rel="stylesheet" href="css.css/pulse2.css">
+</head>
+<body>
+
+    <header>
+        <!-- Logo til header der skal være i venstre side -->
+        <article class="pulse-logo-oeverst">
+            <!-- Har bare sat et random logo ind her (skal ændres) -->
+            <img src="images/efter/Logo.svg" alt="pulse logo">
+        </article>
+
+        <!-- Søg, profil, kurv, menu -->
+        <section class="ikoner">
+
+
+            <!-- Søge ikon -->
+            <img src="images/efter/soeg.svg" alt="søge ikon" class="soegeikon">
+
+            <!-- indkøbskurv ikon -->
+            <img src="images/efter/kurv.svg" alt="kurv ikon">
+
+            <!-- burgermenu ikon -->
+            <img src="images/efter/Ikon/menu.svg" alt="hamburger ikon">
+
+        </section>
+    </header>
+
+
+
+    <!-- PRODUKTGALLERIET LIGE OVER PRODUKTBESKRIVELSEN OG FOOTEREN -->
+        <section class="produktgalleri">
+            
+            <!-- Det første billede -->
+            <!-- id bruges som destination for pilenes links -->
+            <div class="slide" id="slide1">
+
+                <!-- Selve produktbilledet -->
+                <img src="images/foer/graa-forfra.png" alt="gråt ur forfra">
+
+                <!-- Link til det forrige billede -->
+                <!-- Fra slide1 går venstre pil til det sidste slide -->
+                <a class="venstre-pil" href="#slide5">←</a>
+
+                <!-- link til næste billede -->
+                <a class="hoejre-pil" href="#slide2">→</a>
+
+            </div>
+
+            <!-- Det andet billede -->
+            <div class="slide" id="slide2">
+
+                <!-- produktbillede -->
+                <img src="images/foer/graa-siden.png" alt="gråt ur fra siden">
+
+                <!-- link til forrige billede -->
+                 <a class="venstre-pil" href="#slide1">←</a>
+
+                 <!-- link til næste billede -->
+                 <a class="hoejre-pil" href="#slide3">→</a>
+
+            </div>
+
+             <!-- Det tredje billede -->
+            <div class="slide" id="slide3">
+
+                <!-- produktbillede -->
+                <img src="images/foer/graa-bagside.png" alt="gråt urs bagside">
+
+                <!-- link til forrige billede -->
+                 <a class="venstre-pil" href="#slide2">←</a>
+
+                 <!-- link til næste billede -->
+                 <a class="hoejre-pil" href="#slide4">→</a>
+
+            </div>
+
+              <!-- Det fjerde billede -->
+            <div class="slide" id="slide4">
+
+                <!-- produktbillede -->
+                <img src="images/foer/graa-bagfra.png" alt="gråt ur bagfra">
+
+                <!-- link til forrige billede -->
+                 <a class="venstre-pil" href="#slide3">←</a>
+
+                 <!-- link til næste billede -->
+                 <a class="hoejre-pil" href="#slide5">→</a>
+
+            </div>
+
+                 <!-- Det femte billede -->
+            <div class="slide" id="slide5">
+
+                <!-- produktbillede -->
+                <img src="images/foer/graa-sensor.png" alt="gråt urs sensor">
+
+                <!-- link til forrige billede -->
+                 <a class="venstre-pil" href="#slide4">←</a>
+
+                 <!-- link til næste billede -->
+                 <a class="hoejre-pil" href="#slide1">→</a>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUKTBESKRIVELSE med navn, varenummer, pris, trustpilot, størrelser, farver, læg i kurv knap og leveringstid -->
+         <section class="produktbeskrivelse">
+
+            <!-- laver en produktgruppe til hver gruppering, fordi vi så kan bestemme afstanden for hver gruppe -->
+            
+            <!-- navn - gruppe -->
+            <div class="produktgruppe">
+                <!-- Produktnavn -->
+                <h1>Pulse - CORE</h1>
+                <!-- varenummer -->
+                <h6>Varenummer: 00010034567</h6>
+            </div>
+        
+            <!-- pris - gruppe -->
+             <div class="produktgruppe">
+                <!-- pris -->
+                <h2>1.299,00 kr</h2>
+                <!-- trustpilot -->
+                <img src="images/foer/trustpilot.png" alt="trustpilot stjerner">
+             </div>
+            
+            <!-- størrelse - gruppe -->
+             <div class="produktgruppe"> 
+                <!-- størrelser -->
+                <h4>Størrelser</h4>
+                <!-- boksen hvor der står one size -->
+                <div class="boks-one-size">One size</div>
+             </div>
+
+            <!-- farve - gruppe -->
+             <div class="produktgruppe">
+                <!-- farver -->
+                <h4>Farver</h4>
+
+                <!-- her laver vi html for de tre farvet cirkler, der skal blot være en overordnet class og en class der difinere hver cirkel -->
+                <div class="farve-cirkler">
+                    <div class="cirkel-sort"></div>
+                    <div class="cirkel-blaa"></div>
+                    <div class="cirkel-groen"></div>
+                </div>
+             </div>
+
+            <!-- købe knap - gruppe -->
+             <div class="produktgruppe">
+                <!-- læg i kurv knap -->
+                <button type="button" class="kurv-knap">Læg i kurv</button>
+                <!-- leveringstid -->
+                <h6>Leveringstid er 1-2 uger.</h6>
+             </div>
+
+         </section>
+
+
+
+         <footer>
+
+        <!-- her er de tre knapper i en gruppe -->
+        <div class="footer-knapper">
+            <!-- Kundeservice -->
+            <button type="button" class="kundeservice-knap">Kundeservice</button>
+
+            <!-- Om os -->
+            <button type="button" class="om-os-knap">Om os</button>
+
+            <!-- Retur / reklamation -->
+            <button type="button" class="retur-reklamation-knap">Retur/reklamation</button>
+
+        </div>
+
+        <!-- her er knapperne til Sociale medier -->
+        <div class="sociale-medier">
+            <button type="button" class="instagram">
+                <img src="images/foer/instagram-transparent.png" alt="instagram knap">
+            </button>
+        
+            <button type="button" class="facebook">
+                <img src="images/foer/facebook-transparent.png" alt="facebook knap">
+            </button>
+
+            <button type="button" class="linkedin">
+                <img src="images/foer/linkedin-transparent.png" alt="linkedin knap">
+            </button>
+        </div>
+
+    </footer>
+    
+</body>
+</html>
