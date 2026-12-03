@@ -516,63 +516,114 @@ main{
 }
 
 /* ANMELDELSER FRA TRUSTPILOT */
+/* Sektion */
 .anmeldelser {
-    display: flex;
-    flex-direction: column;
-    margin-top: 60px;
-    padding: 30px 150px;
-
-    border-top: 2px solid white;
-    border-bottom: 2px solid white;
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px 24px;
+    background: #09172f;
+    color: #f5f6fc;
 }
 
-.anmeldelser h1 {
-    font-family: var(--font-light);
-    font-weight: 300;
-    font-size: var(--kaempe-overskrift);
-    color: white;
+.anmeldelser-tagline {
+    color: #c5aceb;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
 
+.anmeldelser h2 {
+    margin: 24px 0 40px;
+    font-size: 32px;
+}
+
+/* Kort */
+.anmeldelser-karrusel,
+.anmeldelser-kort {
     display: flex;
     align-items: center;
+    gap: 20px;
+}
+
+.anmeldelser-kort {
+    flex: 1;
+    min-width: 0;
+    align-items: stretch;
+}
+
+.anmeldelser article {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #33466b;
+    border-radius: 24px;
+    background: #102545;
+}
+
+.anmeldelser article + article {
+    display: none;
+}
+
+.anmeldelser h3 {
+    margin: 0 0 20px;
+    color: #c5aceb;
+    font-size: 16px;
+}
+
+.anmeldelser article p {
+    margin: 0;
+    color: #bdc9dd;
+    line-height: 1.6;
+}
+
+/* Pile */
+.anmeldelser-karrusel > button {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #1c3555;
+    color: #f5f6fc;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.anmeldelser button:focus-visible {
+    outline: 3px solid #c5aceb;
+    outline-offset: 4px;
+}
+
+/* Prikker */
+.anmeldelser-prikker {
+    display: flex;
     justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
 }
 
-.anmeldelser img {
-    width: 450px;
-    height: auto;
-
-    display: block;
+.anmeldelser-prikker button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #506887;
+    cursor: pointer;
 }
 
-.bedre-soevn,
-.hverdag {
-    align-self: flex-end;
+.anmeldelser-prikker button[aria-pressed="true"] {
+    background: #c5aceb;
 }
 
-.godt-overblik {
-    align-self: flex-start;
-}
-
-/* ANMELDELSER - MOBIL */
-@media screen and (max-width: 699px) {
-    .anmeldelser {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
+/* Desktop */
+@media (min-width: 700px) {
+    .anmeldelser article + article {
+        display: block;
     }
 
-    .anmeldelser h1 {
-        font-size: var(--lille-overskrift);
-    }
-
-    .anmeldelser img {
-        height: auto;
-        width: 100%;
-        max-width: 300px;
-
-        display: flex;
-        align-items: center;
+    .anmeldelser h2 {
+        font-size: 48px;
     }
 }
 
