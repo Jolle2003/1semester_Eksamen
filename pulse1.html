@@ -3,250 +3,276 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <!-- Den sikrer, at media queries måler mobilskærmen korrekt. 
-     Under 700px  → hero.png 
-     700px og op  → hero-desktop.png -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>PULSE Athletics</title>
-    <link rel="stylesheet" href="./css.css/pulse.css">
+
+    <link rel="stylesheet" href="css.css/pulse.css">
+    <script src="scripts/pulse.js" defer></script>
 </head>
 
-<script src="scripts/pulse.js" defer></script>
-
 <body>
+
+    <!-- HEADER -->
     <header>
-        <!-- Logo til header der skal være i venstre side -->
-        <article class="pulse-logo-oeverst">
-            <!-- Har bare sat et random logo ind her (skal ændres) -->
-            <img src="images/efter/Logo.svg" alt="pulse logo">
-        </article>
+        <a class="pulse-logo-oeverst" href="pulse1.html">
+            <img src="images/efter/Logo.svg" alt="PULSE – forsiden">
+        </a>
 
-        <!-- Søg, profil, kurv, menu -->
-        <section class="ikoner">
-
-
-            <!-- Søge ikon -->
-            <img src="images/efter/soeg.svg" alt="søge ikon" class="soegeikon">
-
-            <!-- indkøbskurv ikon -->
-            <img src="images/efter/kurv.svg" alt="kurv ikon">
-
-            <!-- burgermenu ikon -->
-            <img src="images/efter/Ikon/menu.svg" alt="hamburger ikon">
-
-        </section>
+        <div class="ikoner">
+            <img src="images/efter/soeg.svg" alt="Søg">
+            <img src="images/efter/kurv.svg" alt="Kurv">
+            <img src="images/efter/Ikon/menu.svg" alt="Menu">
+        </div>
     </header>
 
-    <main>
 
-        <!-- HER ER BILLEDERNE AF ARMBÅNDET -->
-       <section class="pulse-hero">
-    <div class="hero-content">
-        <h1>PULSE.</h1>
+    <!-- SIDENS INDHOLD -->
+    <main class="forside">
 
-        <h2>
-            Forstå kroppen.<br>
-            Følg udviklingen.
-        </h2>
+        <!-- HERO -->
+        <section class="pulse-hero" aria-labelledby="hero-titel">
 
-        <p class="hero-description">
-            PULSE Core samler træning,<br>
-            søvn og hverdag i ét overblik.
-        </p>
+            <div class="hero-content">
+                <h1 id="hero-titel">PULSE.</h1>
 
-        <p class="hero-price">1.299 kr.</p>
+                <h2>
+                    Forstå kroppen.<br>
+                    Følg udviklingen.
+                </h2>
 
-        <a href="pulse2.html" class="hero-button">
-            Køb nu
-        </a>
-    </div>
+                <p class="hero-description">
+                    PULSE Core samler træning,<br>
+                    søvn og hverdag i ét overblik.
+                </p>
 
-    <div class="hero-image">
-        <img
-            src="images/efter/dobbelt_billede.svg"
-            alt="PULSE-armbånd og app"
-            class="hero-phone"
-        >
-    </div>
-</section>
+                <p class="hero-price">1.299 kr.</p>
 
-<section class="pulse-features">
-    <div class="pulse-card">
-        <div>
-            <p>10 dages batteri</p>
-        </div>
+                <a href="pulse2.html" class="hero-button">
+                    Køb nu
+                </a>
+            </div>
 
-        <div>
-            <p>Indsigt i søvn</p>
-        </div>
+            <div class="hero-image">
+                <img
+                    src="images/efter/dobbelt_billede.svg"
+                    alt="PULSE-armbånd og app">
+            </div>
 
-        <div>
-            <p>Automatisk registrering</p>
-        </div>
-    </div>
-</section>
-
-<section class="features">
-    <p class="features-tagline">Med dig hele dagen</p>
-    <h2>Det vigtigste.<br>Nemt at finde.</h2>
-
-    <div class="feature-list">
-
-        <div class="feature-card">
-            <button type="button"
-                data-text="PULSE Core har op til 10 dages batteritid, så du kan følge din hverdag med færre opladninger. Se batteriniveauet i appen, så du ved, hvornår det er tid til at lade op.">
-
-                <img src="images/efter/batteri.png" alt="">
-
-                <span class="feature-label">
-                    <span>Batteritid</span>
-                    <span aria-hidden="true">+</span>
-                </span>
-            </button>
-        </div>
-
-        <div class="feature-card">
-            <button type="button"
-                data-text="Saml dine træningsaktiviteter ét sted. Se dine registrerede træningspas, følg din aktivitet, og få et overblik over din udvikling fra uge til uge.">
-
-                <img src="images/efter/løbe.png" alt="">
-
-                <span class="feature-label">
-                    <span>Træning</span>
-                    <span aria-hidden="true">+</span>
-                </span>
-            </button>
-        </div>
-
-        <div class="feature-card">
-            <button type="button"
-                data-text="Få et samlet overblik over dine daglige målinger og vaner. Følg udviklingen over tid, og lær dine mønstre i hverdagen bedre at kende.">
-
-                <img src="images/efter/Hverdag.png" alt="">
-
-                <span class="feature-label">
-                    <span>Sundhed</span>
-                    <span aria-hidden="true">+</span>
-                </span>
-            </button>
-        </div>
-
-        <div class="feature-card">
-            <button type="button"
-                data-text="Se din registrerede søvnlængde, og følg dine søvnvaner gennem ugen. Appen samler oplysningerne i et overskueligt overblik, så du kan sammenligne dine nætter.">
-
-                <img src="images/efter/søvn.png" alt="">
-
-                <span class="feature-label">
-                    <span>Søvn</span>
-                    <span aria-hidden="true">+</span>
-                </span>
-            </button>
-        </div>
-
-    </div>
-</section>
-
-<!-- Popup til alle fire kort -->
-<dialog id="feature-popup" aria-labelledby="popup-title">
-    <button type="button" class="popup-close" aria-label="Luk popup">
-        ×
-    </button>
-
-    <img class="popup-image" alt="">
-    <h2 id="popup-title"></h2>
-    <p class="popup-text"></p>
-</dialog>
-
-
-
-
-
-        <!-- ANMELDELSER FRA TRUSTPILOT -->
-<section class="anmeldelser">
-    <p class="anmeldelser-tagline">PLADS TIL DIN HVERDAG</p>
-    <h2>Erfaringer fra hverdagen.</h2>
-
-    <div class="anmeldelser-karrusel">
-        <button type="button" id="forrige" aria-label="Forrige anmeldelse">
-            ‹
-        </button>
-
-        <div class="anmeldelser-kort" aria-live="polite">
-            <article>
-                <h3>Komfortabel pasform</h3>
-                <p>“Diskret og behagelig at have på — både til træning, på arbejde og i fritiden.”</p>
-            </article>
-
-            <article>
-                <h3>Stilrent</h3>
-                <p>“Jeg kan godt lide, at armbåndet passer ind i hverdagen uden at fylde for meget.”</p>
-            </article>
-        </div>
-
-        <button type="button" id="naeste" aria-label="Næste anmeldelse">
-            ›
-        </button>
-    </div>
-
-    <div class="anmeldelser-prikker">
-        <button type="button" aria-label="Vis anmeldelse 1"></button>
-        <button type="button" aria-label="Vis anmeldelse 2"></button>
-        <button type="button" aria-label="Vis anmeldelse 3"></button>
-    </div>
-</section>
-
-
-   <!-- APPEN -->
-        <section class="app">
-            <!-- tekst over appen -->
-            <h1>FØLG MED I <strong>APPEN</strong></h1>
-            <!-- billede af appen -->
-            <img src="images/efter/APPEN.svg" alt="billede af appen">
-            <!-- tekst under appen -->
-             <h1>TAG <strong>NÆSTE</strong> SKRIDT</h1>
         </section>
-        
 
 
-        
+        <!-- TRE FORDELE -->
+        <section class="pulse-features" aria-label="Fordele ved PULSE Core">
+
+            <div class="pulse-card">
+
+                <div>
+                    <p>10 dages batteri</p>
+                </div>
+
+                <div>
+                    <p>Indsigt i søvn</p>
+                </div>
+
+                <div>
+                    <p>Automatisk registrering</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FUNKTIONSKORT -->
+        <section class="features" aria-labelledby="features-titel">
+
+            <p class="features-tagline">Med dig hele dagen</p>
+
+            <h2 id="features-titel">
+                Det vigtigste.<br>
+                Nemt at finde.
+            </h2>
+
+            <div class="feature-list">
+
+                <article class="feature-card">
+                    <button
+                        type="button"
+                        onclick="aabnPopup(0)"
+                        aria-label="Læs om batteritid"
+                        aria-haspopup="dialog"
+                        aria-controls="feature-popup">
+
+                        <img src="images/efter/batteri.png" alt="">
+                        <strong class="feature-label">Batteritid</strong>
+                    </button>
+                </article>
+
+                <article class="feature-card">
+                    <button
+                        type="button"
+                        onclick="aabnPopup(1)"
+                        aria-label="Læs om træning"
+                        aria-haspopup="dialog"
+                        aria-controls="feature-popup">
+
+                        <img src="images/efter/løbe.png" alt="">
+                        <strong class="feature-label">Træning</strong>
+                    </button>
+                </article>
+
+                <article class="feature-card">
+                    <button
+                        type="button"
+                        onclick="aabnPopup(2)"
+                        aria-label="Læs om sundhed"
+                        aria-haspopup="dialog"
+                        aria-controls="feature-popup">
+
+                        <img src="images/efter/Hverdag.png" alt="">
+                        <strong class="feature-label">Sundhed</strong>
+                    </button>
+                </article>
+
+                <article class="feature-card">
+                    <button
+                        type="button"
+                        onclick="aabnPopup(3)"
+                        aria-label="Læs om søvn"
+                        aria-haspopup="dialog"
+                        aria-controls="feature-popup">
+
+                        <img src="images/efter/søvn.png" alt="">
+                        <strong class="feature-label">Søvn</strong>
+                    </button>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- FÆLLES POPUP TIL DE FIRE KORT -->
+        <dialog id="feature-popup" aria-labelledby="popup-title">
+
+            <button
+                type="button"
+                class="popup-close"
+                onclick="lukPopup()"
+                aria-label="Luk popup">
+                ×
+            </button>
+
+            <img class="popup-image" alt="">
+
+            <h2 id="popup-title"></h2>
+
+            <p class="popup-text"></p>
+
+        </dialog>
+
+
+        <!-- ANMELDELSER -->
+        <section class="anmeldelser" aria-labelledby="anmeldelser-titel">
+
+            <p class="anmeldelser-tagline">PLADS TIL DIN HVERDAG</p>
+
+            <h2 id="anmeldelser-titel">Erfaringer fra hverdagen.</h2>
+
+            <div class="anmeldelser-karrusel">
+
+                <button
+                    type="button"
+                    onclick="skiftAnmeldelse(-1)"
+                    aria-label="Forrige anmeldelse">
+                    ‹
+                </button>
+
+                <div class="anmeldelser-kort" aria-live="polite">
+
+                    <article>
+                        <h3>Komfortabel pasform</h3>
+
+                        <p>
+                            “Diskret og behagelig at have på —
+                            både til træning, på arbejde og i fritiden.”
+                        </p>
+                    </article>
+
+                    <article>
+                        <h3>Stilrent</h3>
+
+                        <p>
+                            “Jeg kan godt lide, at armbåndet passer ind
+                            i hverdagen uden at fylde for meget.”
+                        </p>
+                    </article>
+
+                </div>
+
+                <button
+                    type="button"
+                    onclick="skiftAnmeldelse(1)"
+                    aria-label="Næste anmeldelse">
+                    ›
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPEN -->
+        <section class="app" aria-labelledby="app-titel">
+
+            <h2 id="app-titel">
+                FØLG MED I <strong>APPEN</strong>
+            </h2>
+
+            <img
+                src="images/efter/APPEN.svg"
+                alt="Overblik over PULSE-appen">
+
+            <h2>TAG <strong>NÆSTE</strong> SKRIDT</h2>
+
+        </section>
 
     </main>
 
+
+    <!-- FOOTER -->
     <footer>
 
-        <!-- her er de tre knapper i en gruppe -->
         <div class="footer-knapper">
-            <!-- Kundeservice -->
-            <button type="button" class="kundeservice-knap">Kundeservice</button>
-
-            <!-- Om os -->
-            <button type="button" class="om-os-knap">Om os</button>
-
-            <!-- Retur / reklamation -->
-            <button type="button" class="retur-reklamation-knap">Retur/reklamation</button>
-
+            <button type="button">Kundeservice</button>
+            <button type="button">Om os</button>
+            <button type="button">Retur/reklamation</button>
         </div>
 
-        <!-- her er knapperne til Sociale medier -->
         <div class="sociale-medier">
-            <button type="button" class="instagram">
-                <img src="images/foer/instagram-transparent.png" alt="instagram knap">
-            </button>
-        
-            <button type="button" class="facebook">
-                <img src="images/foer/facebook-transparent.png" alt="facebook knap">
+
+            <button type="button" aria-label="Instagram">
+                <img
+                    src="images/foer/instagram-transparent.png"
+                    alt="">
             </button>
 
-            <button type="button" class="linkedin">
-                <img src="images/foer/linkedin-transparent.png" alt="linkedin knap">
+            <button type="button" aria-label="Facebook">
+                <img
+                    src="images/foer/facebook-transparent.png"
+                    alt="">
             </button>
+
+            <button type="button" aria-label="LinkedIn">
+                <img
+                    src="images/foer/linkedin-transparent.png"
+                    alt="">
+            </button>
+
         </div>
 
     </footer>
 
 </body>
-
 </html>

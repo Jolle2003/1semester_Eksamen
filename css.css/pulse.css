@@ -1,290 +1,240 @@
+/* FONT */
 @font-face {
     font-family: "Hanken Grotesk Light";
-    src: url(../fonts/HankenGrotesk-Light.ttf);
+    src: url("../fonts/HankenGrotesk-Light.ttf");
+    font-weight: 300;
+    font-display: swap;
 }
 
-@font-face {
-    font-family: "Hanken Grotesk Thin";
-    src: url(../fonts/HankenGrotesk-Thin.ttf);
-}
 
+/* FARVER OG SKRIFTTYPE */
 :root {
-    --font-light: "Hanken Grotesk Light", sans-serif;
-    --font-thin: "Hanken Grotesk Thin", sans-serif;
-    --kaempe-overskrift: 40px;
-    --stor-overskrift: 35px;
-    --lille-overskrift: 18px;
-    --rubrikker: 12px;
+    --font: "Hanken Grotesk Light", sans-serif;
+
     --navy-dark: #09172f;
     --navy: #102545;
     --lavender: #c5aceb;
-    --lavender-light: #d9c0ff;
     --off-white: #f5f6fc;
     --blue-gray-light: #bdc9dd;
     --blue-gray-dark: #33466b;
-    --tekstfarve: var(--off-white);
+}
 
+
+/* GENERELT */
+* {
+    box-sizing: border-box;
 }
 
 body {
+    margin: 0;
     background: radial-gradient(
         ellipse 40% 10% at 70% 8%,
         var(--lavender) -90%,
         var(--navy-dark) 100%
     );
-    margin: 0;
+
+    color: var(--off-white);
+    font-family: var(--font);
+    font-weight: 300;
+    line-height: 1.6;
 }
 
-/*HEADER (lave hover)*/ 
-header {
-    background-color: var(--navy);
-    padding: 10px 30px;
-    height: 75px;
-
-
-    /* placerer headerens dirkete "børn" — logo og ikonsektion — ved siden af hinanden */
-    display: flex;
-    /* lægger den ledige plads mellem dem, så logoet står til venstre og ikonerne til højre. */
-    justify-content: space-between;
-    /*  centrerer dem lodret, så de flugter på midten, selvom logoet er højere end ikonerne. */
-    align-items: center;
-
-    /* får headeren til at følge med, når man scroller */
-    position: sticky;
-    /* får den til at blive siddende i toppen */
-    top: 0;
-    /* gør så den ligger foran sidens indhold */
-    z-index: 10;
-
-}
-
-/* Gør at logo er i en bestemt størrelse */
-.pulse-logo-oeverst img{
-    width: 70px;
+img {
+    display: block;
+    max-width: 100%;
     height: auto;
 }
 
-.ikoner{
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.3;
+}
+
+/* Synlig markering ved brug af tastaturet */
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--lavender);
+    outline-offset: 5px;
+}
+
+
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
     display: flex;
-    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 16px 20px;
+    background: var(--navy);
 }
 
-/* Gør at ikonerne er i en bestemt størrelse */
-.ikoner-oeverst img {
-    width: 32px;
-    height: 32px;
-
-    /* Gør animationen blød */
-    transition: transform 0.2s;
+.pulse-logo-oeverst img {
+    width: 70px;
 }
 
-/* Det ikon, musen er over, bliver større */
-.ikoner-oeverst img:hover {
-    transform: scale(1.1);
+.ikoner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-
-/* MAIN */
-main{
-    margin: 30px;
-    font-family: var(--font-light);
+.ikoner img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
 }
 
 
-/* HERO SEKTIONEN */
-/* MOBIL */
+/* SIDENS OPSTILLING – MOBIL */
+.forside {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+
+/* HERO */
 .pulse-hero {
-    position: relative;
-    box-sizing: border-box;
-    min-height: 600px;
-    max-width: 1200px;
-    margin: auto;
-    padding: 40px 6%;
-    color: var(--tekstfarve);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
 }
 
-/* Tekst */
 .hero-content {
-    position: relative;
-    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+
+    min-width: 0;
 }
 
 .hero-content h1 {
-    margin: 0 0 12px;
     color: var(--lavender);
-    font-size: 40px;
+    font-size: 42px;
+    line-height: 1.1;
 }
 
 .hero-content h2 {
-    margin: 0;
-    font-size: 24px;
-    line-height: 1.35;
+    font-size: 28px;
 }
 
 .hero-description {
-    margin: 24px 0 44px;
-    font-size: 12px;
-    line-height: 1.5;
+    color: var(--blue-gray-light);
+    font-size: 18px;
 }
 
 .hero-price {
-    margin: 0 0 44px;
-    font-size: 34px;
-    font-weight: bold;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
-/* Knap */
 .hero-button {
     display: inline-block;
-    padding: 10px 40px;
-    border-radius: 30px;
+    padding: 12px 32px;
+
+    border-radius: 10px;
     background: var(--lavender);
     color: var(--navy-dark);
-    font-size: 20px;
+
+    font-size: 18px;
+    font-weight: 700;
     text-align: center;
     text-decoration: none;
 }
 
-/* Billede */
+.hero-button:hover {
+    background: #d9c0ff;
+}
+
 .hero-image {
-    position: absolute;
-    right: 5%;
-    bottom: 6%;
-    width: 62%;
-    max-width: 320px;
+    min-width: 0;
 }
 
-.hero-phone {
-    display: block;
+.hero-image img {
     width: 100%;
-    height: auto;
+    max-width: 420px;
+    margin: 0 auto;
 }
 
-/* DESKTOP */
-@media (min-width: 700px) {
-    .pulse-hero {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-        min-height: 80vh;
-    }
 
-    .hero-content {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .hero-content h1 {
-        font-size: 64px;
-    }
-
-    .hero-content h2 {
-        font-size: 32px;
-    }
-
-    .hero-description {
-        font-size: 16px;
-    }
-
-    .hero-price {
-        font-size: 44px;
-    }
-
-    .hero-image {
-        position: static;
-        width: 50%;
-        max-width: 500px;
-    }
-
-    .hero-image img {
-        max-height: 76vh;
-    }
-}
-
-/* -------------------------------------------- */
-
-.pulse-features {
-    display: flex;
-    justify-content: center;
-    padding-bottom: 40px;
-}
-
+/* TRE FORDELE */
 .pulse-card {
     display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    width: 90%;
-    max-height: 80px;
-    padding: 24px 0;
+    align-items: stretch;
+
+    padding: 20px 0;
+    border: 1px solid var(--blue-gray-dark);
+    border-radius: 24px;
+
     background: var(--navy);
-    border: 2px solid var(--blue-gray-dark);
-    border-radius: 30px;
-    color: var(--off-white);
 }
 
 .pulse-card > div {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+
     flex: 1;
     min-width: 0;
-    min-height: 70px;
-    padding: 0 12px;
+    padding: 0 8px;
+
     text-align: center;
 }
 
+/* Lodret streg mellem de tre fordele */
 .pulse-card > div + div {
     border-left: 1px solid var(--blue-gray-dark);
 }
 
 .pulse-card p {
-    margin: 0;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
-/* DESKTOP */
-@media (min-width: 700px) {
-    .pulse-card {
-        width: 90%;
-        min-height: 120px;
-        padding: 40px 0;
-    }
 
-    .pulse-card > div {
-        min-height: 90px;
-        padding: 0 24px;
-    }
-
-    .pulse-card p {
-        font-size: 16px;
-    }
-}
-
-/* -------------------------------------------- */
-
-/* MOBIL */
+/* FUNKTIONSKORT */
 .features {
+    width: 100%;
     max-width: 900px;
-    margin: auto;
-    padding: 40px 24px;
-    color: #f5f6fc;
-    font-family: Arial, sans-serif;
+    margin: 0 auto;
 }
 
-.features-tagline {
-    margin: 0 0 16px;
-    color: #c5aceb;
+.features-tagline,
+.anmeldelser-tagline {
+    color: var(--lavender);
+    font-size: 14px;
 }
 
-.features > h2 {
-    margin: 0 0 32px;
-    font-size: 32px;
-    font-weight: normal;
-    line-height: 1.4;
+.features > h2,
+.anmeldelser > h2 {
+    margin: 12px 0 28px;
 }
 
-/* Kort */
+/* To kort på hver række */
 .feature-list {
     display: flex;
     flex-wrap: wrap;
@@ -297,59 +247,64 @@ main{
 }
 
 .feature-card button {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+
     width: 100%;
     padding: 0;
+
+    overflow: hidden;
     border: 0;
     border-radius: 24px;
-    overflow: hidden;
-    background: #102545;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
+
+    background: var(--navy);
+    text-align: left;
 }
 
 .feature-card img {
-    display: block;
     width: 100%;
     aspect-ratio: 1.13;
     object-fit: cover;
 }
 
 .feature-label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     padding: 12px;
-    font-size: 18px;
+    font-size: 16px;
+    font-weight: 300;
 }
 
-.feature-label > span:last-child {
-    color: #c5aceb;
-    font-size: 30px;
+/* Tilføjer plusset efter kortets tekst */
+.feature-card button::after {
+    content: "+";
+
+    padding: 12px;
+    color: var(--lavender);
+    font-size: 26px;
     line-height: 1;
 }
 
-.feature-card button:focus-visible {
-    outline: 3px solid #c5aceb;
-    outline-offset: 4px;
-}
 
-/* Popup */
+/* POPUP */
+/* Dialogen er skjult, indtil JavaScript bruger showModal() */
 #feature-popup {
-    box-sizing: border-box;
     width: 90%;
     max-width: 560px;
     max-height: 90vh;
+
     padding: 24px;
     overflow: auto;
-    border: 1px solid #33466b;
+
+    border: 1px solid var(--blue-gray-dark);
     border-radius: 24px;
-    background: #102545;
-    color: #f5f6fc;
-    font-family: Arial, sans-serif;
+
+    background: var(--navy);
+    color: var(--off-white);
+    font: inherit;
 }
 
+/* Mørk baggrund bag den åbne popup */
 #feature-popup::backdrop {
     background: rgb(0 0 0 / 75%);
 }
@@ -357,191 +312,40 @@ main{
 .popup-close {
     display: block;
     margin: 0 0 12px auto;
+    padding: 0;
+
+    width: 44px;
+    height: 44px;
+
     border: 0;
     background: transparent;
-    color: inherit;
+
     font-size: 32px;
-    cursor: pointer;
+    line-height: 1;
 }
 
 .popup-image {
-    display: block;
     width: 100%;
     aspect-ratio: 1.5;
     object-fit: cover;
     border-radius: 16px;
 }
 
+#popup-title {
+    margin: 20px 0 12px;
+}
+
 .popup-text {
-    line-height: 1.6;
+    color: var(--blue-gray-light);
 }
 
-/* DESKTOP */
-@media (min-width: 700px) {
-    .features > h2 {
-        font-size: 40px;
-    }
 
-    .feature-label {
-        padding: 16px;
-        font-size: 24px;
-    }
-}
-
-/* -------------------------------------------- */
-
-
-
-
-
-/* BILLEDER AF MÆNDENE */
-
-/*
-   .billeder er den store beholder omkring alle fire billedgrupper.
-   Den bestemmer, hvordan grupperne placeres i forhold til hinanden.
-*/
-.billeder {
-    /* Aktiverer flexbox, så vi kan styre retningen på elementerne. */
-    display: flex;
-
-    /* Placerer de fire billedgrupper under hinanden i stedet for på samme række. */
-    flex-direction: column;
-    gap: 30px;
-}
-
-/*
-   Denne class sidder på hver enkelt gruppe, fx Batteri eller Søvn.
-   Gruppen indeholder både billedet, overskriften og den uddybende tekst.
-*/
-.billedegruppe {
-    /* Placerer gruppens indhold ved siden af hinanden på en vandret række. */
-    display: flex;
-
-    /* Får billedet og tekstfeltet til at fylde den samme højde. */
-    align-items: stretch;
-}
-
-/* Bruges på de grupper, hvor billedet skal stå i venstre side. */
-.venstre-billede {
-    /* Normal rækkefølge: det første HTML-element står længst til venstre. */
-    flex-direction: row;
-}
-
-/* Bruges på de grupper, hvor billedet skal stå i højre side. */
-.hoejre-billede {
-    /* Vender rækkefølgen, så det første HTML-element flyttes mod højre. */
-    flex-direction: row-reverse;
-}
-
-/* Rammer alle billeder, som ligger inde i elementet med class="billeder". */
-.billeder img {
-    /* Billedet får 60 % af billedgruppens bredde. */
-    width: 60%;
-
-    /* Giver alle fire billeder det samme forhold mellem bredde og højde. */
-    aspect-ratio: 3 / 2;
-
-    /* Beskærer billedet, så det udfylder formatet uden at blive strakt. */
-    object-fit: cover;
-
-    /* Fjerner browserens lille standardmellemrum under billeder. */
-    display: block;
-}
-
-.billede-tekst {
-    /* Tekstfeltet bruger de resterende 40 % ved siden af billedet. */
-    width: 40%;
-
-    /* Sørger for, at padding er inkluderet i tekstfeltets bredde. */
-    box-sizing: border-box;
-
-    /* Skaber luft omkring både overskriften og den uddybende tekst. */
-    padding: 60px;
-}
-
-/* Fjerner browserens standardmargener, så afstanden bliver ens i alle grupper. */
-.billeder h1,
-.billeder h4 {
-    margin: 0;
-}
-
-/* Styling, der kun gælder billedgruppernes overskrifter. */
-.billeder h1 {
-    /* Henter tekstfarven fra variablen --tekstfarve øverst i CSS-filen. */
-    color: var(--tekstfarve);
-
-    /* Henter overskriftens størrelse fra variablen --stor-overskrift. */
-    font-size: var(--stor-overskrift);
-
-    /* Bruger den tynde Hanken Grotesk-skrifttype, som er defineret øverst. */
-    font-family: var(--font-light);
-
-    /* Gør selve skrifttypens streg meget tynd. */
-    font-weight: 100;
-
-    /* Laver en ensartet afstand ned til den uddybende tekst. */
-    margin-bottom: 20px;
-}
-
-/* Styling, der kun gælder den uddybende tekst under overskrifterne. */
-.billeder h4 {
-    /* Bruger den samme fælles tekstfarve som overskriften. */
-    color: var(--tekstfarve);
-
-    /* Bruger den mindre skriftstørrelse fra variablen --rubrikker. */
-    font-size: var(--lille-overskrift);
-
-    /* Bruger den samme tynde Hanken Grotesk-skrifttype. */
-    font-family: var(--font-thin);
-
-    /* Gør også denne tekst meget tynd. */
-    font-weight: 100;
-}
-
-/* BILLEDERNE AF MÆND - MOBIL */
-
-@media screen and (max-width: 699px) {
-    .venstre-billede,
-    .hoejre-billede {
-        flex-direction: column;
-    }
-
-    .billeder img {
-        width: 100%;
-    }
-
-    .billede-tekst {
-        width: 100%;
-    }
-}
-
-/* ANMELDELSER FRA TRUSTPILOT */
-/* Sektion */
-.anmeldelser {
-    max-width: 1400px;
-    margin: auto;
-    padding: 40px 24px;
-    background: #09172f;
-    color: #f5f6fc;
-}
-
-.anmeldelser-tagline {
-    color: #c5aceb;
-    font-size: 14px;
-    letter-spacing: 3px;
-}
-
-.anmeldelser h2 {
-    margin: 24px 0 40px;
-    font-size: 32px;
-}
-
-/* Kort */
+/* ANMELDELSER */
 .anmeldelser-karrusel,
 .anmeldelser-kort {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
 }
 
 .anmeldelser-kort {
@@ -550,81 +354,46 @@ main{
     align-items: stretch;
 }
 
-.anmeldelser article {
+.anmeldelser-kort article {
     flex: 1;
     min-width: 0;
-    padding: 24px;
-    border: 1px solid #33466b;
+
+    padding: 20px;
+    border: 1px solid var(--blue-gray-dark);
     border-radius: 24px;
-    background: #102545;
+
+    background: var(--navy);
 }
 
-.anmeldelser article + article {
+/* Mobil viser kun det første kort */
+.anmeldelser-kort article + article {
     display: none;
 }
 
-.anmeldelser h3 {
-    margin: 0 0 20px;
-    color: #c5aceb;
-    font-size: 16px;
+.anmeldelser-kort h3 {
+    margin-bottom: 16px;
+    color: var(--lavender);
+    font-size: 18px;
 }
 
-.anmeldelser article p {
-    margin: 0;
-    color: #bdc9dd;
-    line-height: 1.6;
+.anmeldelser-kort p {
+    color: var(--blue-gray-light);
 }
 
-/* Pile */
+/* Pilene */
 .anmeldelser-karrusel > button {
     flex-shrink: 0;
+
     width: 40px;
     height: 40px;
     padding: 0;
-    border: 0;
+
+    border: 1px solid var(--blue-gray-dark);
     border-radius: 50%;
-    background: #1c3555;
-    color: #f5f6fc;
-    font-size: 32px;
-    cursor: pointer;
-}
+    background: var(--navy);
 
-.anmeldelser button:focus-visible {
-    outline: 3px solid #c5aceb;
-    outline-offset: 4px;
-}
-
-/* Prikker */
-.anmeldelser-prikker {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 32px;
-}
-
-.anmeldelser-prikker button {
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: #506887;
-    cursor: pointer;
-}
-
-.anmeldelser-prikker button[aria-pressed="true"] {
-    background: #c5aceb;
-}
-
-/* Desktop */
-@media (min-width: 700px) {
-    .anmeldelser article + article {
-        display: block;
-    }
-
-    .anmeldelser h2 {
-        font-size: 48px;
-    }
+    font-size: 30px;
+    line-height: 1;
 }
 
 /* APPEN */
@@ -632,119 +401,159 @@ main{
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 28px;
+
     text-align: center;
 }
 
-.app h1 {
-    font-family: var(--font-thin);
-    font-size: var(--kaempe-overskrift);
-    font-weight: 300;
-    color: white;
+.app h2 {
+    font-size: 24px;
 }
 
 .app img {
-    display: block;
-    max-width: 70%;
     width: 700px;
-    height: auto;
+    max-width: 100%;
 }
 
 .app strong {
-    font-weight: 900;
-} 
-
-/* APPEN - MOBIL */
-@media screen and (max-width: 699px) {
-    .app img {
-        width: 450px;
-    }
-
-    .app h1 {
-        font-size: var(--lille-overskrift);
-    }
+    font-weight: 700;
 }
 
 
-/* FOOTER */
+/* FOOTER – MOBIL */
 footer {
-    margin-top: 30px;
-    border-top: 2px solid white;
-
-    /* Luft på alle fire sider inde i footeren */
-    padding: 40px;
-
-    /* kanpper og logoer ved siden af hinanden */
     display: flex;
-    /* knapper til venstre og logo til højre */
-    justify-content: space-between;
-    /* centrer de to grupper */
-    align-items: center;
+    flex-direction: column;
+    gap: 28px;
+
+    padding: 32px 20px;
+    margin-top: 30px;
+
+    border-top: 1px solid var(--blue-gray-dark);
 }
 
 .footer-knapper {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
+}
 
+.footer-knapper button {
+    width: 200px;
+    padding: 12px;
+
+    border: 1px solid var(--blue-gray-dark);
+    background: transparent;
+}
+
+.sociale-medier {
+    display: flex;
+    align-items: center;
     gap: 20px;
 }
 
-.kundeservice-knap,
-.om-os-knap,
-.retur-reklamation-knap {
-    width: 200px;
-    height: 50px;
-
-    background-color: transparent;
-    border: 2px solid white;
-
-    font-family: var(--font-thin);
-    font-size: var(--lille-overskrift);
-    color: white;
-}
-
-.kundeservice-knap:hover,
-.om-os-knap:hover,
-.retur-reklamation-knap:hover {
-    scale: 1.02;
-    cursor: pointer;
-}
-
-/* LOGOER TIL SOCIALE MEDIER */
-.sociale-medier {
-    display: flex;
-    /* Centrerer logoerne lodret i rækken */
-    align-items: center;
-    gap: 20px; 
+.sociale-medier button {
+    padding: 0;
+    border: 0;
+    background: transparent;
 }
 
 .sociale-medier img {
-    /* fjerner den ekstra plads under billeder */
-    display: block;
-    width: 96px;
-    height: 96px;
+    width: 44px;
+    height: 44px;
 }
 
-.instagram:hover,
-.facebook:hover,
-.linkedin:hover {
-    scale: 1.02;
-    cursor: pointer;
-}
 
-/* fordi der er en boks i baggrunden fordi det er en knap */
-.sociale-medier button {
-    background: transparent;
-    border: none;
-    padding: 0;
-}
+/* DESKTOP – FRA 700PX */
+@media screen and (min-width: 700px) {
 
-/* FOOTER - MOBIL */
-@media screen and (max-width: 699px) {
-    footer {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px;
+    header {
+        padding: 16px 40px;
+    }
+
+    .forside {
+        gap: 80px;
+        padding: 60px 40px;
+    }
+
+    /* Tekst til venstre og billede til højre */
+    .pulse-hero {
+        flex-direction: row;
+        align-items: center;
+
+        gap: 6%;
+        min-height: 80vh;
+    }
+
+    .hero-content,
+    .hero-image {
+        flex: 1;
+    }
+
+    .hero-content h1 {
+        font-size: 64px;
+    }
+
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    .hero-price {
+        font-size: 44px;
+    }
+
+    .hero-image img {
+        max-width: 560px;
+        max-height: 76vh;
+        object-fit: contain;
+    }
+
+    .pulse-card {
+        padding: 32px 0;
+    }
+
+    .pulse-card > div {
+        padding: 0 24px;
+    }
+
+    .pulse-card p {
+        font-size: 16px;
+    }
+
+    .features > h2,
+    .anmeldelser > h2 {
+        font-size: 40px;
+    }
+
+    .feature-label {
+        padding: 16px;
+        font-size: 22px;
+    }
+
+    .feature-card button::after {
+        padding: 16px;
+    }
+
+    .anmeldelser-karrusel,
+    .anmeldelser-kort {
         gap: 20px;
+    }
+
+    /* Desktop viser begge anmeldelser */
+    .anmeldelser-kort article + article {
+        display: block;
+    }
+
+    .app h2 {
+        font-size: 40px;
+    }
+
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 40px;
     }
 }
